@@ -71,9 +71,9 @@ export default function PainSection({ p }: { p: Personalization }) {
             </blockquote>
             <figcaption className="mt-3 text-sm text-muted-foreground">
               It recommended <span className="font-semibold text-metric-red">{p.aiQuote.competitor}</span>
-              {p.visibilityCount === 0
-                ? ` — and never mentioned ${p.brand}. Every time that happens, a buyer never even hears your name.`
-                : `. ${p.brand} is in the answer too — but so are they, and the recommendation is what buyers act on.`}
+              {p.aiQuote.brandInQuote
+                ? `. ${p.brand} is in the answer too — but so are they, and the recommendation is what buyers act on.`
+                : ` — and never mentioned ${p.brand}. Every time that happens, a buyer never even hears your name.`}
             </figcaption>
           </motion.figure>
         )}

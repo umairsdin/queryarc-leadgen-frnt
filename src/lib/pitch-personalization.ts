@@ -6,6 +6,7 @@ export interface AiQuote {
   text: string;
   model: string;
   competitor: string;
+  brandInQuote: boolean;
 }
 
 /** Everything the pitch page personalizes from the live report. */
@@ -53,6 +54,7 @@ function extractAiQuote(report: CanonicalReport): AiQuote | undefined {
         text: snippet(ans.answer_text || '', competitorHl.start),
         model: group.model || group.model_key || 'An AI assistant',
         competitor: competitorHl.name,
+        brandInQuote: mentionsBrand,
       };
       if (!mentionsBrand) return quote; // strongest: competitor in, brand out
       if (!fallback) fallback = quote;
