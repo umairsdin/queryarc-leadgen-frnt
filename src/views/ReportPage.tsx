@@ -9,10 +9,7 @@ import { CanonicalReport } from '@/types/report';
 import ReportHeader from '@/components/report/ReportHeader';
 import LoadingState from '@/components/report/LoadingState';
 import FailedState from '@/components/report/FailedState';
-import MetricCardSection from '@/components/report/MetricCardSection';
-import WhatThisMeansSection from '@/components/report/WhatThisMeansSection';
-import ActionSectionBlock from '@/components/report/ActionSectionBlock';
-import ProofSection from '@/components/report/ProofSection';
+import ReportContent from '@/components/report/ReportContent';
 import EmailCaptureBar from '@/components/report/EmailCaptureBar';
 import FixCtaSection from '@/components/report/FixCtaSection';
 
@@ -101,25 +98,7 @@ export default function ReportPage({ runId }: { runId: string }) {
 
           {canRender && report && (
             <motion.div key="complete" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <MetricCardSection report={report} />
-
-              {sec?.what_this_means !== false && report.narratives?.what_this_means && (
-                <WhatThisMeansSection data={report.narratives.what_this_means} />
-              )}
-
-              {(sec?.primary_cta !== false || sec?.final_cta !== false) && report.narratives?.action_oriented && (
-                <ActionSectionBlock
-                  action={report.narratives.action_oriented}
-                />
-              )}
-
-              {sec?.proof_from_snapshot !== false && (report.data?.questions || report.data?.model_answers) && (
-                <ProofSection
-                  questions={report.data.questions}
-                  modelAnswers={report.data.model_answers}
-                  brandName={report.input.brand_name}
-                />
-              )}
+              <ReportContent report={report} />
 
               {/* Final CTA - "Convert this snapshot into fixes" */}
               {sec?.final_cta !== false && (

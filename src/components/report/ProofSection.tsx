@@ -1,17 +1,23 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight, FileText } from 'lucide-react';
+import { ChevronRight, FileText, Link2 } from 'lucide-react';
 import { ModelAnswerGroup, HighlightSpan } from '@/types/report';
+import { sourceDomain } from '@/lib/citations';
 
 interface Props {
   questions?: string[];
   modelAnswers?: ModelAnswerGroup[];
   brandName?: string;
+  /** Link cited sources to their pages. Off for illustrative sample reports. */
+  linkSources?: boolean;
 }
 
-export default function ProofSection({ questions, modelAnswers, brandName }: Props) {
+export default function ProofSection({ questions, modelAnswers, linkSources = true }: Props) {
   const [selectedModel, setSelectedModel] = useState<string | null>(null);
   const activeModel = modelAnswers?.find(m => m.model === selectedModel);
+  const citedCount = (m: ModelAnswerGroup) =>
+    m.answers.reduce((n, a) => n + (a.evidence?.sources?.length ?? 0), 0);
+  const hasCitations = !!modelAnswers?.some(m => citedCount(m) > 0);
 
   const renderHighlightedText = (text: string, highlights: HighlightSpan[]) => {
     if (!highlights || highlights.length === 0) return <span>{text}</span>;
@@ -52,7 +58,7 @@ export default function ProofSection({ questions, modelAnswers, brandName }: Pro
           <div>
             <h3 className="text-lg font-bold text-foreground">Proof from this snapshot</h3>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Verbatim model outputs. <span className="rounded bg-metric-green/15 px-1.5 py-0.5 text-metric-green font-medium">Brand</span> and <span className="rounded bg-metric-red/15 px-1.5 py-0.5 text-metric-red font-medium">competitors</span> highlighted.
+              Verbatim model outputs{hasCitations ? ', with the sources each one cited' : ''}. <span className="rounded bg-metric-green/15 px-1.5 py-0.5 text-metric-green font-medium">Brand</span> and <span className="rounded bg-metric-red/15 px-1.5 py-0.5 text-metric-red font-medium">competitors</span> highlighted.
             </p>
           </div>
         </div>
@@ -103,6 +109,12 @@ export default function ProofSection({ questions, modelAnswers, brandName }: Pro
                   }`}
                 >
                   {m.model}
+                  {citedCount(m) > 0 && (
+                    <span className="ml-2 inline-flex items-center gap-1 text-[11px] opacity-75">
+                      <Link2 className="h-3 w-3" />
+                      {citedCount(m)}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
@@ -127,11 +139,40 @@ export default function ProofSection({ questions, modelAnswers, brandName }: Pro
                       >
                         <div className="flex items-start gap-3">
                           <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                          <div className="min-w-0">
+                          <div className="min-w-0 flex-1">
                             <p className="text-sm font-semibold text-foreground leading-snug">{qa.question}</p>
                             <p className="mt-3 whitespace-pre-wrap text-sm leading-[1.8] text-muted-foreground">
                               {renderHighlightedText(qa.answer_text, qa.highlights)}
                             </p>
+                            {qa.evidence?.sources && qa.evidence.sources.length > 0 && (
+                              <div className="mt-4 border-t border-border pt-3">
+                                <p className="text-label mb-2">
+                                  Sources cited ({qa.evidence.sources.length})
+                                </p>
+                                <ol className="space-y-1.5">
+                                  {qa.evidence.sources.map((src, j) => (
+                                    <li key={src.url} className="flex items-baseline gap-2 text-xs">
+                                      <span className="shrink-0 tabular-nums text-muted-foreground/60">{j + 1}.</span>
+                                      <span className="min-w-0">
+                                        {linkSources ? (
+                                          <a
+                                            href={src.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer nofollow"
+                                            className="font-medium text-foreground hover:text-primary hover:underline"
+                                          >
+                                            {src.title || src.url}
+                                          </a>
+                                        ) : (
+                                          <span className="font-medium text-foreground">{src.title || src.url}</span>
+                                        )}
+                                        <span className="ml-1.5 text-muted-foreground/70">{sourceDomain(src.url)}</span>
+                                      </span>
+                                    </li>
+                                  ))}
+                                </ol>
+                              </div>
+                            )}
                           </div>
                         </div>
                       </motion.div>
