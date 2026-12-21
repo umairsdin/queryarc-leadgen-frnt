@@ -152,12 +152,29 @@ export interface HighlightSpan {
   name: string;
 }
 
+export interface CitationSource {
+  url: string;
+  title: string;
+}
+
+/** Per-answer evidence from the citation audit (backend PR #5). */
+export interface AnswerEvidence {
+  /** Whether this answer was produced with web search on. */
+  search?: boolean;
+  requested_model?: string | null;
+  returned_model?: string | null;
+  /** Deduplicated sources the provider cited; null when the answer did not search. */
+  sources?: CitationSource[] | null;
+  [key: string]: unknown;
+}
+
 export interface ModelAnswerEntry {
   question_id: number;
   question: string;
   answer_text: string;
   status: string;
   highlights: HighlightSpan[];
+  evidence?: AnswerEvidence | null;
 }
 
 export interface ModelAnswerGroup {

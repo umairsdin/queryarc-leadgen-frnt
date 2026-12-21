@@ -9,6 +9,8 @@ import { submitRun } from '@/lib/api';
 import QueryArcLogo from '@/components/shared/QueryArcLogo';
 import { getRoute } from '@/lib/route-registry';
 import { llmModels } from '@/lib/llm-models';
+import { sampleReports } from '@/lib/sample-reports';
+import Link from 'next/link';
 
 const VALUE_PROPS = [
   { icon: Eye, title: 'Brand visibility', text: 'See whether your brand appears when buyers ask AI what to choose' },
@@ -203,6 +205,15 @@ export default function AIVisibilityPage() {
                 <p className="mt-3 text-[11px] text-muted-foreground/70 leading-snug">
                   Free snapshot: all 5 engines · 3 questions. Paid Diagnostic: all 5 AI assistants · 10 high-intent prompts · 3 runs each.
                 </p>
+                {sampleReports.length > 0 && (
+                  <Link
+                    href="/sample-reports/"
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                  >
+                    See a sample full audit with cited sources, Google AI Overviews and AI Mode
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                )}
               </div>
             </div>
           </motion.div>

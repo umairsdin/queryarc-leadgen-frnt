@@ -8,7 +8,7 @@ export type FaqEntry = {
 };
 
 export type RouteEntry = {
-  id: "aiVisibility" | "report" | "fix";
+  id: "aiVisibility" | "report" | "fix" | "sampleReports" | "sampleReport";
   path: string;
   title: string;
   description: string;
@@ -52,6 +52,32 @@ export const auditFaqs: FaqEntry[] = [
 ];
 
 export const routes: RouteEntry[] = [
+  {
+    id: "sampleReports",
+    path: "/sample-reports/",
+    title: "Sample AI Visibility Reports | QueryArc",
+    description:
+      "See real QueryArc AI visibility audits across ChatGPT, Claude, Gemini, Perplexity, Grok, Google AI Overviews and Google AI Mode, with the sources each answer cited.",
+    h1: "Sample AI visibility reports",
+    type: "report",
+    index: true,
+    priority: 0.6,
+    changeFrequency: "monthly",
+  },
+  {
+    id: "sampleReport",
+    path: "/sample-reports/[slug]/",
+    title: "Sample AI Visibility Report | QueryArc",
+    description:
+      "A sample QueryArc AI visibility audit with answers and cited sources from five AI assistants and Google's AI answers.",
+    h1: "Sample AI Visibility Report",
+    type: "report",
+    // Each sample page sets itself indexable; the pattern path is not a real URL.
+    index: false,
+    dynamic: true,
+    priority: 0.5,
+    changeFrequency: "monthly",
+  },
   {
     id: "aiVisibility",
     path: "/ai-visibility/",
